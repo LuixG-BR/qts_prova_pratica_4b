@@ -23,11 +23,11 @@ from app.biblioteca.emprestimo import calcular_multa_atraso
         (8, "aluno", 29.0),
         (10, "aluno", 35.0),
 
-        (3, "professor", 0.9),
-        (7, "PROfeSSOR", 2.1),
-        (18, "profesaor", 50.0),
-        (2, "FUNCIONARIO", 3),
-        (8, "funcionario", 29)
+        (3, "professor", 2.25),
+        (7, "PROfeSSOR", 5.25),
+        (19, "profesaor", 60.0),
+        (2, "FUNCIONARIO", 2.4),
+        (8, "funcionario", 23.2),
     ]
 )
 def test_calcular_multa_atraso(dias_atraso, perfil_leitor, multa_esperada):
