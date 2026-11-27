@@ -10,3 +10,19 @@
 #          (Fase Novo Green) e refatore com dicionario (Fase Novo Refactor).
 # ==============================================================================
 
+import pytest 
+
+pytest.mark.parametrize(
+    "dias_atraso, perfil_leitor, multa_esperada",
+    [
+        (-1, "aluno", 0.0),
+        (0, "aluno", 0.0),
+        (1, "aluno", 1.5),
+        (7, "aluno", 10.5),
+        (8, "aluno", 29.0),
+        (10, "aluno", 35.0)
+    ]
+)
+def test_calcular_multa_atraso(dias_atraso, perfil_leitor, tarifa_esperada):
+    resultado = calcular_multa_atraso(dias_atraso, perfil_leitor)
+    assert resultado == tarifa_esperada
