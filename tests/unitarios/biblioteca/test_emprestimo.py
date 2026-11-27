@@ -11,8 +11,9 @@
 # ==============================================================================
 
 import pytest 
+from app.biblioteca.emprestimo import calcular_multa_atraso
 
-pytest.mark.parametrize(
+@pytest.mark.parametrize(
     "dias_atraso, perfil_leitor, multa_esperada",
     [
         (-1, "aluno", 0.0),
@@ -23,6 +24,6 @@ pytest.mark.parametrize(
         (10, "aluno", 35.0)
     ]
 )
-def test_calcular_multa_atraso(dias_atraso, perfil_leitor, tarifa_esperada):
+def test_calcular_multa_atraso(dias_atraso, perfil_leitor, multa_esperada):
     resultado = calcular_multa_atraso(dias_atraso, perfil_leitor)
-    assert resultado == tarifa_esperada
+    assert resultado == multa_esperada
